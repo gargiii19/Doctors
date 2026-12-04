@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap 4 Gallery - Pure Vanilla JS</title>
+    <!-- Bootstrap 4.6 CSS Only (No jQuery or Bootstrap JS needed) -->
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    <style>
+        /* Thumbnail Grid Styling */
+        .gallery-thumb {
+            cursor: pointer;
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .gallery-thumb:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Windows Photos Fullscreen Overlay */
+        .win-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1050;
+            background-color: rgba(15, 15, 15, 0.95);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            user-select: none;
+        }
+        .win-lightbox.active {
+            display: flex;
+        }
+
+        /* Top Bar (Counter & Close Button) */
+        .win-topbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            z-index: 1060;
+        }
+        .win-close {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 2.2rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 10px;
+        }
+        .win-close:hover {
+            color: #ff4d4d;
+        }
+
+        /* Main Image Stage */
+        .win-stage {
+            position: relative;
+            width: 100%;
+            height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 70px;
+        }
+        .win-stage img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            transition: opacity 0.2s ease;
+        }
+
+        /* Left & Right Navigation Arrows */
+        .win-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+        .win-nav:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .win-prev { left: 20px; }
+        .win-next { right: 20px; }
+
+        /* Bottom Caption */
+        .win-caption {
+            position: absolute;
+            bottom: 20px;
+            color: #e0e0e0;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <h2 class="text-center mb-4">Photo Gallery</h2>
+
+    <!-- Bootstrap 4 Grid (Add as many images as you want; JS handles the rest automatically) -->
+    <div class="row" id="galleryGrid">
+        <div class="col-md-3 col-sm-6 mb-4">
+            <img src="https://picsum.photos" class="img-thumbnail gallery-thumb" alt="Mountain River View">
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+            <img src="https://picsum.photos" class="img-thumbnail gallery-thumb" alt="Green Valley Hills">
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+            <img src="https://picsum.photos" class="img-thumbnail gallery-thumb" alt="Coastal Sunset">
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+            <img src="https://picsum.photos" class="img-thumbnail gallery-thumb" alt="Wilderness Trail">
+        </div>
+    </div>
+</div>
+
+<!-- Windows Photos Style Lightbox Slider -->
+<div class="win-lightbox" id="winLightbox" role="dialog" aria-modal="true">
+    <div class="win-topbar">
+        <span id="winCounter" class="font-weight-bold">1 / 4</span>
+        <button type="button" class="win-close" id="winCloseBtn" title="Close (Esc)">&times;</button>
+    </div>
+
+    <div class="win-stage" id="winStage">
+        <button type="button" class="win-nav win-prev" id="winPrevBtn" title="Previous (Left Arrow)">&#10094;</button>
+        <img id="winMainImage" src="" alt="Full View">
+        <button type="button" class="win-nav win-next" id="winNextBtn" title="Next (Right Arrow)">&#10095;</button>
+    </div>
+
+    <div class="win-caption" id="winCaption"></div>
+</div>
+
+<!-- 100% Pure Vanilla JavaScript (Zero jQuery) -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const thumbnails = Array.from(document.querySelectorAll(".gallery-thumb"));
+        const lightbox = document.getElementById("winLightbox");
+        const mainImage = document.getElementById("winMainImage");
+        const caption = document.getElementById("winCaption");
+        const counter = document.getElementById("winCounter");
+        const closeBtn = document.getElementById("winCloseBtn");
+        const prevBtn = document.getElementById("winPrevBtn");
+        const nextBtn = document.getElementById("winNextBtn");
+        const stage = document.getElementById("winStage");
+
+        let currentIndex = 0;
+
+        // Open viewer at the clicked image index
+        function openViewer(index) {
+            currentIndex = index;
+            updateViewer();
+            lightbox.classList.add("active");
+            document.body.style.overflow = "hidden"; // Prevent background scrolling
+        }
+
+        // Close viewer
+        function closeViewer() {
+            lightbox.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        // Update displayed image, counter, and caption
+        function updateViewer() {
+            const currentImg = thumbnails[currentIndex];
+            mainImage.style.opacity = "0.4";
+            
+            setTimeout(() => {
+                mainImage.src = currentImg.src;
+                mainImage.alt = currentImg.alt;
+                caption.textContent = currentImg.alt || "";
+                counter.textContent = `${currentIndex + 1} / ${thumbnails.length}`;
+                mainImage.style.opacity = "1";
+            }, 100);
+        }
+
+        // Next and Previous slide functions (with loop wrap-around)
+        function showNext() {
+            currentIndex = (currentIndex + 1) % thumbnails.length;
+            updateViewer();
+        }
+
+        function showPrev() {
+            currentIndex = (currentIndex - 1 + thumbnails.length) % thumbnails.length;
+            updateViewer();
+        }
+
+        // Attach click listeners to every thumbnail automatically
+        thumbnails.forEach((img, index) => {
+            img.addEventListener("click", () => openViewer(index));
+        });
+
+        // Button controls
+        nextBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showNext();
+        });
+
+        prevBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showPrev();
+        });
+
+        closeBtn.addEventListener("click", closeViewer);
+
+        // Close when clicking the dark background outside the image
+        stage.addEventListener("click", (e) => {
+            if (e.target === stage) {
+                closeViewer();
+            }
+        });
+
+        // Keyboard support (Left Arrow, Right Arrow, Escape)
+        document.addEventListener("keydown", (e) => {
+            if (!lightbox.classList.contains("active")) return;
+
+            if (e.key === "ArrowRight") {
+                showNext();
+            } else if (e.key === "ArrowLeft") {
+                showPrev();
+            } else if (e.key === "Escape") {
+                closeViewer();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

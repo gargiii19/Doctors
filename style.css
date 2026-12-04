@@ -1,0 +1,239 @@
+
+
+.car {
+    text-decoration: none;
+    margin-block-end: 10px;
+    display: inline-block;
+    display: flex;
+
+}
+
+.car:hover {
+    text-decoration: none;
+
+}
+
+.links {
+    text-decoration: none;
+}
+
+.img-fluid {
+
+
+    transition: all ease-in-out 0.4s;
+}
+
+.img-fluid:hover {
+    opacity: 1;
+    transform: translateY(-5px);
+    cursor: pointer;
+
+}
+
+
+
+
+.testimonialSwiper .swiper-pagination {
+    position: relative;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.testimonialSwiper .swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    background: #ffffff;
+    opacity: 0.5;
+    margin: 0 5px !important;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.testimonialSwiper .swiper-pagination-bullet-active {
+    background: orange;
+    opacity: 1;
+    width: 25px;
+    border-radius: 10px;
+}
+
+.testimonialSwiper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.testimonialSwiper .swiper-slide {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    box-sizing: border-box;
+    padding: 0 20px;
+}
+
+.nav-item:hover {
+    text-decoration: underline solid blue;
+    text-decoration-thickness: 2px;
+
+
+
+}
+
+/* 
+.doc{
+color: var(--contrast-color);
+    background-color: var(--accent-color);
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 25px;
+    width: 54px;
+    height: 54px;
+    font-size: 24px;
+    position: absolute;
+
+    border-radius: 50px;
+    border: 2px solid var(--background-color);
+        display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+ */
+
+.liquid:hover {
+    background-color: rgb(222, 218, 237);
+    cursor: pointer;
+}
+
+.peo:hover {
+    transform: translateY(-6px);
+    opacity: 1;
+
+}
+
+
+/* Thumbnail Grid Styling */
+.gallery-thumb {
+    cursor: pointer;
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-thumb:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Windows Photos Fullscreen Overlay */
+.win-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    background-color: rgba(15, 15, 15, 0.95);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+}
+
+.win-lightbox.active {
+    display: flex;
+}
+
+/* Top Bar (Counter & Close Button) */
+.win-topbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    z-index: 1060;
+}
+
+.win-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 2.2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 10px;
+}
+
+.win-close:hover {
+    color: #ff4d4d;
+}
+
+/* Main Image Stage */
+.win-stage {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 70px;
+}
+
+.win-stage img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    transition: opacity 0.2s ease;
+}
+
+/* Left & Right Navigation Arrows */
+.win-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+}
+
+.win-nav:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.win-prev {
+    left: 20px;
+}
+
+.win-next {
+    right: 20px;
+}
+
+/* Bottom Caption */
+.win-caption {
+    position: absolute;
+    bottom: 20px;
+    color: #e0e0e0;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+}
+.box{
+       box-shadow:0 10px 30px rgba(0, 0, 0, 0.6);
+       background-color: blue;
+}
+
+.box:hover{
+       box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+       background-color: #861b1b;
+
+}
+
